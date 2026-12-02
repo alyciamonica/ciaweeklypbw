@@ -13,4 +13,27 @@ class MahasiswaController extends Controller
 
         return view('mahasiswa', compact('datas'));
     }
+
+    public function tambahmahasiswa()
+    {
+        return view('tambahmahasiswa');
+    }
+
+    public function insertmahasiswa(Request $request)
+    {
+
+        // $validatedData = $request->validate([
+        //     [
+        //         'nim' => ['required', 'nim', Rule::unique('mahasiswas', 'nim')],
+        //         'email' => ['required', 'email', Rule::unique('mahasiswas', 'email')],
+        //         'nohp' => ['required', 'numeric', Rule::unique('mahasiswas', 'nohp')],
+        //     ]
+        // ]);
+
+        mahasiswa::create($request->all());
+
+        return redirect()->route('mahasiswa')->with('success', 'Data Berhasil Ditambahkan');
+
+    }
+
 }
