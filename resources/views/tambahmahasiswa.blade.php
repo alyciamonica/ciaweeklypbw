@@ -87,7 +87,7 @@
                                     Foto
                                 </label>
                                 <input
-                                    type="text"
+                                    type="file"
                                     class="form-control"
                                     id="foto"
                                     name="foto"
