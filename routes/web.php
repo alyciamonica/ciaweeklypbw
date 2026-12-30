@@ -34,20 +34,24 @@ Route::get('/berita', [BeritaController::class, 'tampilberita']);
 ///routing untuk handling 1 berita
 Route::get('berita/{slug}', [BeritaController::class, 'tampilberitatunggal']);
 
-/// CREATE
-Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
 
-Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
+Route::middleware(['role:admin'])->group(function () {
 
-Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');
+    /// CREATE
+    Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
 
-/// UPDATE
+    Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
 
-// Membuka halaman edit
-Route::get('/tampildata/{id}', [MahasiswaController::class, 'getMahasiswa']);
+    Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');
 
-// Menyimpan perubahan
-Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa']);
 
-/// DELETE
-Route::get('/deletedata/{id}', [MahasiswaController::class, 'deletedata'])->name('deletedata');
+    /// UPDATE
+    Route::get('/tampildata/{id}', [MahasiswaController::class, 'getMahasiswa']);
+
+    Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa']);
+
+
+    /// DELETE
+    Route::get('/deletedata/{id}', [MahasiswaController::class, 'deletedata'])->name('deletedata');
+
+});
